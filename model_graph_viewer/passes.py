@@ -84,6 +84,13 @@ class NodeHighlightingPass(TransformationPass):
                 "The 'highlight' pass needs at least one node name "
                 "(CLI: --highlight / --highlight-exact; API: NodeHighlightingPass([...]))."
             )
+        # Check here, where the option is known, so a bad value fails with a clear
+        # message instead of a TypeError later inside the renderer.
+        # (bool is a subclass of int, so 'true' from the CLI is rejected explicitly.)
+        if isinstance(border_width, bool) or not isinstance(border_width, (int, float)) or border_width <= 0:
+            raise PassConfigurationError(
+                f"The 'highlight' option 'border_width' must be a positive number, got {border_width!r}."
+            )
         self.border_color = border_color
         self.border_width = border_width
 

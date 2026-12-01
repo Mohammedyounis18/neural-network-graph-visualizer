@@ -336,9 +336,16 @@ class GraphvizRenderer:
 
         dg = self.to_digraph(graph)
         try:
-            # cleanup=True deletes the temporary .gv file Graphviz writes first.
-            dg.render(outfile=str(out), format="svg", cleanup=True)
+            # pipe() sends the DOT text to `dot` and gets the SVG back in memory.
+            # render() would write a scratch '<name>.gv' next to the output first,
+            # which overwrites (and then deletes) a user's file with that name.
+            svg_bytes = dg.pipe(format="svg")
         except Exception as exc:
             raise RenderError(f"Failed to render SVG to '{out}': {exc}") from exc
+
+        try:
+            out.write_bytes(svg_bytes)
+        except OSError as exc:
+            raise RenderError(f"Failed to write SVG to '{out}': {exc}") from exc
 
         return out

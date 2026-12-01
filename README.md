@@ -204,7 +204,7 @@ Key design choices:
 - **Deterministic output**: OpenVINO's `get_target_inputs()` returns a set, so the parser sorts each output's consumers by (node ID, input port). Edge IDs and generated SVGs are therefore identical across runs.
 - **In-place passes**: Passes mutate `ComputeGraph` in place (avoiding full-graph deep copies on 5,000+ node models) while leaving the original OpenVINO model untouched (covered by a test that snapshots the `ov.Model` before and after all passes).
 - **Uniform pass configuration**: The CLI builds every pass the same way, `build_pass(name, **options)`, from `--pass-option` values, so no pass is special-cased in `cli.py`.
-- **Safe Graphviz HTML-like labels**: Node boxes use HTML-like `<TABLE>` labels with explicit `in <p>` and `out <p>` port cells on every node so each arrow visibly lands on its exact port, family-based op colors, normalized `Parameter` dtype/shape, backslash-safe escaping (`&#92;&#92;`), and preserved `(shared: <id>)` suffixes during truncation. `dg.render(outfile=..., cleanup=True)` writes the SVG directly to the requested path and deletes Graphviz's temporary `.gv` source.
+- **Safe Graphviz HTML-like labels**: Node boxes use HTML-like `<TABLE>` labels with explicit `in <p>` and `out <p>` port cells on every node so each arrow visibly lands on its exact port, family-based op colors, normalized `Parameter` dtype/shape, backslash-safe escaping (`&#92;&#92;`), and preserved `(shared: <id>)` suffixes during truncation. `dg.pipe(format="svg")` gets the SVG back from Graphviz in memory, so no temporary `.gv` file is written next to the output (and a user's own file with that name is never touched).
 
 ---
 

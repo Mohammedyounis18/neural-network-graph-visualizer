@@ -631,6 +631,13 @@ def test_error_handling_for_invalid_inputs_and_filesystem_errors(
     assert code == 1
     assert str(out_dir) in captured.err
 
+    # Rendering graph.svg must not touch an unrelated graph.gv in the same folder.
+    users_file = tmp_path / "graph.gv"
+    users_file.write_text("user's own notes", encoding="utf-8")
+    assert main(["--model", str(xml_path), "--output", str(tmp_path / "graph.svg")]) == 0
+    assert users_file.read_text(encoding="utf-8") == "user's own notes"
+    assert (tmp_path / "graph.svg").read_text(encoding="utf-8").lstrip().startswith("<?xml")
+
 
 def test_parsing_and_passes_never_modify_the_original_openvino_model() -> None:
     """The ComputeGraph is a detached copy: running every pass leaves the ov.Model untouched."""
@@ -702,6 +709,11 @@ def test_cli_pass_options_configure_any_pass(
     assert "'highlight', but it is not in --passes" in capsys.readouterr().err
     assert main(base + ["--pass-option", "missing-dot=1"]) == 1
     assert "Expected PASS.OPTION=VALUE" in capsys.readouterr().err
+    # A bad option value is caught by the pass itself, not as a crash in the renderer.
+    for bad in ("wide", "-3", "true"):
+        hl = ["--passes", "highlight", "--highlight", "merge_add"]
+        assert main(base + hl + ["--pass-option", f"highlight.border_width={bad}"]) == 1
+        assert "'border_width' must be a positive number" in capsys.readouterr().err
 
 
 # =============================================================================

@@ -20,7 +20,7 @@ models/
 assignment/
 .claude/
 
-# Graphviz temporary DOT sources (render() normally deletes them)
+# Graphviz DOT sources, if you save one while debugging
 *.gv
 .ruff_cache/
 
