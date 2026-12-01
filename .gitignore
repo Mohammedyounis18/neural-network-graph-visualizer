@@ -1,0 +1,28 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local virtual environments
+.venv/
+venv/
+
+# Large downloaded/exported OpenVINO models (reproducible via export_models.py)
+models/
+*.bin
+*.xml
+
+# macOS clutter
+.DS_Store
+
+# Not part of the submission: Intel's original assignment files and local tool settings
+assignment/
+.claude/
+
+# Graphviz temporary DOT sources (render() normally deletes them)
+*.gv
+.ruff_cache/
+
+# Local study video (large, not part of the submission)
+walkthrough_video/
