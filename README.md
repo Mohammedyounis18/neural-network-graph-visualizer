@@ -4,6 +4,23 @@ A lightweight, extensible Python library and CLI tool for visualizing neural net
 
 The codebase is organized as a modular Python package ([`model_graph_viewer/`](./model_graph_viewer)) with one focused module per stage (`exceptions.py`, `graph.py`, `parsers.py`, `passes.py`, `renderer.py`, `api.py`, and `cli.py`).
 
+### Before and After
+
+The small example model, drawn as-is (left) and after `--passes hide-constants,highlight --highlight merge_add,matmul_left` (right). The three yellow Constant boxes are gone, and their type and shape now sit on the boxes that use them. The shared weight shows `[1]: fp32[8, 8] (shared: 3)` on both MatMuls, and the highlighted nodes have red borders. 10 boxes become 7.
+
+<table>
+  <tr>
+    <th>Before: no passes</th>
+    <th>After: hide-constants, highlight</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="./examples/small_raw.svg" alt="Small model before simplifying" height="560"></td>
+    <td align="center"><img src="./examples/small_transformed.svg" alt="Small model after hiding Constants and highlighting two nodes" height="560"></td>
+  </tr>
+</table>
+
+Larger before-and-after examples for MobileNetV2 and TinyLlama are in [`examples/`](./examples) (see [section 7](#7-example-svgs--performance-benchmarks)).
+
 ---
 
 ## 1. Getting Started
